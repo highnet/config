@@ -8,7 +8,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 <!-- BEGIN:agent-conventions -->
 
-# HIDX Coding Conventions
+# Coding Conventions
 
 > This file is loaded into LLM context for every code-generation session.
 > Follow these rules religiously. Rules tagged `ESLint:` are auto-enforced; the rest are policy or manual review.
