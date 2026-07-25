@@ -1,12 +1,6 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:agent-conventions -->
 
 # Coding Conventions
 
@@ -15,7 +9,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ---
 
-## 1. Arrow Functions (ESLint: `func-style`)
+## Arrow Functions (ESLint: `func-style`)
 
 **Rule:** All function declarations must be arrow-function expressions.
 
@@ -47,7 +41,7 @@ export default Page;
 
 ---
 
-## 2. Named Props Types (Documented — add custom ESLint rule if desired)
+## Named Props Types (Documented — add custom ESLint rule if desired)
 
 **Rule:** Every React component must have a named `ComponentNameProps` type defined above it.
 
@@ -77,7 +71,7 @@ export const Button = ({ label, onClick }: ButtonProps) => { ... };
 
 ---
 
-## 3. Direct React Imports (ESLint: `no-restricted-syntax`)
+## Direct React Imports (ESLint: `no-restricted-syntax`)
 
 **Rule:** Never use `import * as React from "react"`. Use named imports instead.
 
@@ -97,7 +91,7 @@ const [x, setX] = useState(0);
 
 ---
 
-## 4. Component Structure
+## Component Structure
 
 Keep this order inside every `.tsx` file:
 
@@ -126,7 +120,7 @@ import { useState } from 'react';
 
 ---
 
-## 5. Never Use `interface` (ESLint: `no-restricted-syntax`)
+## Never Use `interface` (ESLint: `no-restricted-syntax`)
 
 **Rule:** `interface` is forbidden in this codebase. Always use `type`.
 
@@ -150,7 +144,7 @@ type ButtonProps = {
 
 ---
 
-## 6. Canonical Tailwind Classes
+## Canonical Tailwind Classes
 
 **Rule:** Use Tailwind's canonical spacing/sizing scale instead of arbitrary pixel values. Prefer `h-8` over `h-[32px]`, `p-3` over `p-[12px]`, `gap-2` over `gap-[8px]`, etc. Only use arbitrary values (`[Npx]`) when the design truly requires a value that doesn't exist in the scale (e.g. `text-[9px]` for micro text that has no canonical equivalent).
 
@@ -174,7 +168,7 @@ h-8 w-6 p-3 gap-2 rounded
 
 ---
 
-## 7. File Naming
+## File Naming
 
 - Pages: `kebab-case/page.tsx` (e.g., `app/cases/[id]/page.tsx`)
 - Components: `PascalCase.tsx` (e.g., `EditEntityModal.tsx`)
@@ -203,7 +197,7 @@ h-8 w-6 p-3 gap-2 rounded
 
 ---
 
-## 8. ESLint Exhaustive Deps (Policy)
+## ESLint Exhaustive Deps (Policy)
 
 **Rule:** Never use `// eslint-disable-next-line react-hooks/exhaustive-deps` to silence missing dependency warnings. Always fix the issue at its core.
 
@@ -226,27 +220,7 @@ useEffect(() => { ... }, [x, y, z]);
 
 ---
 
-## 9. Never Push to GitHub (Policy)
-
-**Rule:** Never run `git push` or any other git command that pushes to a remote. Never push to any remote other than `origin`.
-
-### Never do this
-
-```bash
-git push fork main
-git push upstream feature-branch
-git push origin main   # even to origin — ask the user first
-```
-
-### Always do this
-
-Ask the user for explicit confirmation before pushing. If they want to push, they can run the command themselves.
-
-**Why:** Agents should never mutate remote repositories without explicit human approval. The working directory is the user's local machine; remotes are shared state.
-
----
-
-## 10. Use `<Button>` and `<Typography>` — Never Raw Elements (Policy)
+## Use `<Button>` and `<Typography>` — Never Raw Elements (Policy)
 
 **Rule:** Never use raw `<button>` or raw text-styled `<h1>`/`<p>`/`<span>`/`<div>` for UI that matches an existing variant. Always use `<Button>` and `<Typography>`. When the design calls for a style covered by a variant, use it. When a variant covers 90% of the styling, use it and add only the remaining classes via `className`. Never duplicate classes the variant already provides.
 
@@ -273,7 +247,7 @@ Ask the user for explicit confirmation before pushing. If they want to push, the
 
 ---
 
-## 11. Composable CVA Component Pattern (Documented)
+## Composable CVA Component Pattern (Documented)
 
 **Rule:** When creating reusable UI primitives (buttons, text, badges, inputs, cards), use the **CVA component pattern**. This is the architecture behind `Button` and `Typography`.
 
@@ -344,7 +318,7 @@ export { Widget, widgetVariants };
 
 ---
 
-## 12. Avoid Inline `style={{ }}` — Use Tailwind (Policy)
+## Avoid Inline `style={{ }}` — Use Tailwind (Policy)
 
 **Rule:** Never use the inline `style={{ }}` prop for styling that Tailwind can express. Anything with a static, known-at-author-time value (colors, spacing, sizing, layout, overflow, opacity, font size, z-index, etc.) **must** be a Tailwind class. Reach for `style={{ }}` **only** when the value cannot be expressed as a class — i.e. it is computed at runtime, or it is a CSS feature Tailwind has no utility for.
 
@@ -393,7 +367,7 @@ Use it only when the value is **dynamic** (derived from props, state, data, or r
 
 ---
 
-## 13. Extend Tailwind in `globals.css` — Never Scatter Design Values (Policy)
+## Extend Tailwind in `globals.css` — Never Scatter Design Values (Policy)
 
 **Rule:** Anything that _can_ be defined by extending Tailwind **must** be defined by extending Tailwind. `app/globals.css` is the single home for keyframes, design tokens, and theme extensions. Component files consume utilities — they never define design values.
 
@@ -439,7 +413,7 @@ When one usage needs a different delay/duration, compose with arbitrary properti
 
 ---
 
-## 14. Always Compose `className` with `cn()` (Policy)
+## Always Compose `className` with `cn()` (Policy)
 
 **Rule:** Whenever a `className` is built from more than one piece — conditionals, props, variables, or merging a `className` prop — use `cn()` from `@/lib/utils`. Never use template literals, string concatenation, or array `.join(' ')` for class names. A single static string stays a plain string.
 
@@ -474,7 +448,7 @@ import { cn } from '@/lib/utils';
 
 ---
 
-## 15. Lazily Instantiate SDK Clients That Need Env Vars (Policy)
+## Lazily Instantiate SDK Clients That Need Env Vars (Policy)
 
 **Rule:** Never construct a third-party SDK client (auth providers, payment providers, etc.) at module scope with `new Sdk(process.env.KEY)`. Instantiate it lazily, inside a function, on first use.
 
@@ -508,5 +482,3 @@ export const getWorkOS = (): WorkOS => {
 ---
 
 _Last updated: auto-generated by agent. Keep in sync with `eslint.config.mjs`._
-
-<!-- END:agent-conventions -->
