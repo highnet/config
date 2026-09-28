@@ -13,7 +13,8 @@ This repository includes configuration for:
 - TypeScript (`tsconfig.json`)
 - Node version (`.nvmrc`)
 - VS Code (`settings.json`)
-- Agent coding conventions (`AGENTS.md`)
+- Python tooling (`pyproject.toml`: Ruff, pyright, pytest, 100% coverage)
+- Agent coding conventions (`AGENTS.md`, TypeScript and Python)
 - Claude Code (`CLAUDE.md`, `settings.json`)
 - yabai (`.yabairc`) - automatic BSP tiling window manager for macOS
 - skhd (`.skhdrc`) - hotkey daemon that provides yabai's keybindings

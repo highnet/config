@@ -1,0 +1,34 @@
+# Python tooling baseline. Copy these [tool.*] tables into a project's pyproject.toml
+# (for a uv workspace, into the root one). Managed with uv:
+#   uv add --dev ruff pyright pytest pytest-cov pytest-asyncio
+# Replace <package> with the project's import package(s).
+
+[tool.ruff]
+line-length = 100 # matches .prettierrc printWidth
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["<package>"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--cov --cov-report=term-missing:skip-covered"
+
+[tool.coverage.run]
+source = ["src/<package>"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_also = ['if __name__ == "__main__":']

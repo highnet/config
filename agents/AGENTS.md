@@ -194,6 +194,7 @@ h-8 w-6 p-3 gap-2 rounded
 | `"use client"` spacing   | **Documented here** — manual review                       |
 | Button & Typography      | **Documented here** — manual review                       |
 | CVA component pattern    | **Documented here** — manual review                       |
+| Python conventions       | Ruff, pyright, pytest-cov 100% (`python/pyproject.toml`)  |
 
 ---
 
@@ -478,6 +479,50 @@ export const getWorkOS = (): WorkOS => {
 ```
 
 **Why:** Next.js evaluates route modules (and everything they import) during "Collecting page data" at build time, regardless of a route's `dynamic` export. A module-scope `new Sdk(...)` call throws at build time in any environment without the real credentials (a fresh clone, CI before secrets are configured, a preview deploy), even for routes that only need the client at request time. `export const dynamic = 'force-dynamic'` does NOT prevent this — the throw happens during module evaluation, before rendering mode is even considered. A lazy getter defers construction to the first actual call, so the module loads cleanly with no credentials present, and only requests that reach the code path that needs the client will fail if it's genuinely missing at runtime.
+
+---
+
+## Python Conventions (Policy; tooling in `python/pyproject.toml`)
+
+Everything above covers TypeScript/React. Python code follows its own idioms.
+
+### Tooling
+
+- **uv** manages Python, dependencies and virtualenvs. Commit `uv.lock` and `.python-version` (3.12+). Use a uv workspace when a repo has several Python packages.
+- **Ruff** does both linting and formatting, with line length 100 to match Prettier. Declare the project's packages as `known-first-party` so imports sort the same everywhere.
+- **pyright** runs in `basic` mode. Type hints go on every function signature.
+- **pytest** with `pytest-asyncio` (`asyncio_mode = "auto"`) and **pytest-cov** at **100% line and branch coverage** (`fail_under = 100`), enforced in CI.
+- Layout is `src/<package>/` with tests in `tests/`.
+
+### Never do this
+
+```python
+# pragma: no cover          # hiding untested code
+client = Anthropic()        # SDK client built at import time
+def handler(data):          # untyped boundary, raw dicts everywhere
+    ...
+```
+
+### Always do this
+
+```python
+def get_client() -> Anthropic:       # lazy, like the TS rule above
+    ...
+
+class QueryParams(BaseModel):        # Pydantic at every boundary
+    q: str = Field(min_length=1, max_length=500)
+```
+
+### Rules
+
+- **Coverage is 100% of lines and branches, and `# pragma: no cover` is not allowed.** If code can't be reached by a test, delete it or restructure it until it can.
+- **Pydantic at every boundary:** settings (`pydantic-settings`, one `Settings` class validating every env var), API payloads, and files read from disk. Inside those boundaries, prefer dataclasses and plain types.
+- **Lazily instantiate SDK clients.** The TypeScript lazy-client rule applies unchanged: no network or credential access at import time. A missing key fails the first call that needs it, with a clear error.
+- **Protocols for seams.** Storage, external providers and clocks sit behind `typing.Protocol` interfaces, so implementations can be swapped (for example SQLite to Postgres) and faked in tests.
+- **Tests never call real APIs.** Use deterministic fakes and `httpx.MockTransport`, not network calls. Recorded fixtures go in `tests/`.
+- **Use `def` functions.** The arrow-function rule is TypeScript-only; Python uses `def` and `async def`.
+- **Simple, explicit code over frameworks.** No orchestration frameworks (for example LangChain) unless the project owner agrees; watch transitive dependencies too.
+- **Generated code is derived, never hand-edited.** When Python models are the source of truth for another language (for example JSON Schema to TypeScript types), CI regenerates the output and fails on drift.
 
 ---
 
