@@ -18,6 +18,10 @@ This repository includes configuration for:
 - yabai (`.yabairc`) - automatic BSP tiling window manager for macOS
 - skhd (`.skhdrc`) - hotkey daemon that provides yabai's keybindings
 
+## Projects
+
+- [`swarm-arena/`](swarm-arena/README.md): an agent swarm builds four game engines from zero; a Next.js + Supabase site shows the race.
+
 ## Usage
 
 Clone or download the specific configuration files you need for your projects.
