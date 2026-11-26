@@ -63,6 +63,8 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     // Generated artifact dir (Vitest coverage).
     'coverage/**',
+    // Vendored agent skills and tooling (e.g. Impeccable), not app source.
+    '.claude/**',
   ]),
 ]);
 
