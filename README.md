@@ -20,6 +20,22 @@ This repository includes configuration for:
 
 ## Usage
 
+### Bootstrap a repository
+
+`bin/bootstrap.mjs` applies the project-level files to a repository in one step. It never touches machine configs (VS Code, yabai, skhd).
+
+```bash
+npx github:highnet/config <target-dir> [--force] [--install] [--community] [--licence "<holder>"] [--dry-run]
+```
+
+- Tool configs (`eslint.config.mjs`, `tsconfig.json`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `.nvmrc`) are created when missing. `--force` replaces existing ones.
+- `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` and `.gitignore` are merged, never overwritten. The coding conventions are appended once, missing CLAUDE.md sections are added, hooks are merged, and missing ignore lines are added.
+- `--install` adds the dev dependencies the ESLint config needs (`prettier`, `eslint-plugin-prettier`, `eslint-config-prettier`).
+- `--community` adds `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md` and `SECURITY.md`. `--licence "<holder>"` adds the MIT licence. Both are off by default, because private client repositories are not MIT-licensed.
+- `--dry-run` prints what would change.
+
+### Individual files
+
 Clone or download the specific configuration files you need for your projects.
 
 For quickly setting up a new project with common boilerplate files like `README.md`, `LICENCE.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `SECURITY.MD`, you can use the `create-project-files.bat` script from the [windows_cli repository](https://github.com/highnet/windows_cli/blob/main/scripts/create-project-files.bat). Download and run this script in your new project's root directory.

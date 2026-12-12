@@ -1,0 +1,11 @@
+{
+  "name": "highnet-config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared project configuration, with a bootstrap script that applies it to a repository.",
+  "type": "module",
+  "bin": {
+    "highnet-config": "bin/bootstrap.mjs"
+  },
+  "license": "MIT"
+}
